@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.AI.Navigation;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class FieldOfView : MonoBehaviour
 {
@@ -17,10 +20,40 @@ public class FieldOfView : MonoBehaviour
 
     public bool canSeePlayer;
 
+    public float speed;
+
+    private NavMeshAgent enemy;
+
+    private Vector3 startPos;
+
+    
+
     private void Start()
     {
+        startPos = transform.position;
+        enemy = GetComponent<NavMeshAgent>();
         playerRef = GameObject.FindGameObjectWithTag("Player");
         StartCoroutine(FOVRoutine());
+    }
+
+    private void Update()
+    {
+        if (canSeePlayer == true)
+        {
+             enemy.SetDestination(playerRef.transform.position);
+
+            WaitForSeconds wait = new WaitForSeconds(2f);
+            
+        }
+        else
+        {
+
+            enemy.SetDestination(startPos);
+            if (transform.position == startPos)
+            {
+                enemy.ResetPath();
+            }
+        }
     }
     private IEnumerator FOVRoutine()
     {
@@ -50,6 +83,7 @@ public class FieldOfView : MonoBehaviour
                 if (!Physics.Raycast(transform.position, directionToTarget, distanceToTarget, obstructionMask))
                 {
                     canSeePlayer = true;
+                    
                 }
                 else
                 {
