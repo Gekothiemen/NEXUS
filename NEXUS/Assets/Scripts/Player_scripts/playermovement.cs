@@ -116,13 +116,14 @@ public class Playermovement : MonoBehaviour
     {
         if (jumpRequested)
         {
+            jumpsLeft -= 1;
             // Zero out vertical velocity so double jumps (if MaxJumps > 1) feel consistent
             Vector3 currentVel = rb.linearVelocity;
             currentVel.y = 0f;
             rb.linearVelocity = currentVel;
 
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            jumpsLeft -= 1;
+            
 
             jumpRequested = false; // Reset the request flag
         }
