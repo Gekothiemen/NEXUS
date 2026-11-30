@@ -846,6 +846,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   canSeePlayer: 0
+  speed: 0
 --- !u!136 &402716048
 CapsuleCollider:
   m_ObjectHideFlags: 0
