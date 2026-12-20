@@ -30,7 +30,7 @@
                     "id": "a90ab2b6-b5cc-4fc3-8a2e-94b880dcbe63",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "MultiTap(tapTime=0.4)",
+                    "interactions": "",
                     "initialStateCheck": false
                 },
                 {
