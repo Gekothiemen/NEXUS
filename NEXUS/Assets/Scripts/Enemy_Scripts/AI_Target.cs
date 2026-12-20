@@ -1,5 +1,4 @@
 using System.Collections;
-using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,20 +19,36 @@ public class AI_Target : MonoBehaviour
     private Vector3 startposition;
     private bool isStandingStill = false;
 
+    private MeshRenderer meshRenderer;
+
+    [SerializeField] private Material defaultMaterial;
+    [SerializeField] private Material alertMaterial;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        enemyAgent = GetComponent<NavMeshAgent>();
+        
     }
     public void Awake()
     {
-      startposition = transform.position;
+        startposition = transform.position;
+        meshRenderer = GetComponent<MeshRenderer>();
+        enemyAgent = GetComponent<NavMeshAgent>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (noticesPlayer == true)
+        {
+            SetAlertState(true);
+        }
+        if (noticesPlayer == false)
+        {
+            SetAlertState(false);
+        }
+
+
         // Only patrol when the enemy is not chasing or attacking the player
         if (!noticesPlayer)
         {
@@ -47,8 +62,12 @@ public class AI_Target : MonoBehaviour
                 }
 
             }
-            
+
         }
+    }
+    public void SetAlertState(bool isAlert)
+    {
+        meshRenderer.material = isAlert ? alertMaterial : defaultMaterial;
     }
     private void OnTriggerStay(Collider player)
     {
